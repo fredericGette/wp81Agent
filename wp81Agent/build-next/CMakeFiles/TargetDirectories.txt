@@ -1,3 +1,0 @@
-C:/Users/frede/Projects/wp81Agent/wp81Agent/build-next/CMakeFiles/wp81Agent.dir
-C:/Users/frede/Projects/wp81Agent/wp81Agent/build-next/CMakeFiles/edit_cache.dir
-C:/Users/frede/Projects/wp81Agent/wp81Agent/build-next/CMakeFiles/rebuild_cache.dir
