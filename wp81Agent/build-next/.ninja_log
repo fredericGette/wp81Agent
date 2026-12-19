@@ -1,0 +1,22 @@
+# ninja log v7
+30	107	8191538904371753	C:/Users/frede/Projects/wp81Agent/wp81Agent/build-next/CMakeFiles/cmake.verify_globs	fcfd754c7546c97c
+150	1051	8191538905512520	CMakeFiles/wp81Agent.dir/src/cJSON/cJSON.c.obj	e9e2229b4d40c0bd
+109	2454	8191538905030980	CMakeFiles/wp81Agent.dir/src/agent.cpp.obj	3a4a4751d4e2d771
+173	2472	8191538905679542	CMakeFiles/wp81Agent.dir/src/device.cpp.obj	2b63718da78dec23
+1053	2528	8191538914503887	CMakeFiles/wp81Agent.dir/src/gcs.cpp.obj	f4dfe21d5e348feb
+132	2542	8191538905355476	CMakeFiles/wp81Agent.dir/src/beacon.cpp.obj	95a3048420f83a2a
+120	2556	8191538905229481	CMakeFiles/wp81Agent.dir/src/appx.cpp.obj	24e9be6e646af629
+92	127	8191539043967628	C:/Users/frede/Projects/wp81Agent/wp81Agent/build-next/CMakeFiles/cmake.verify_globs	fcfd754c7546c97c
+208	882	8191539045112067	CMakeFiles/wp81Agent.dir/src/rsa_key.cpp.obj	211120f8d91fdd6e
+145	1307	8191539044459095	CMakeFiles/wp81Agent.dir/src/http.cpp.obj	508e4b81ea327ec4
+170	1442	8191539044616122	CMakeFiles/wp81Agent.dir/src/log.cpp.obj	e5d17b1469a8ecac
+158	1621	8191539044616122	CMakeFiles/wp81Agent.dir/src/install.cpp.obj	60cf5d7d4347ec83
+182	1655	8191539044783056	CMakeFiles/wp81Agent.dir/src/power.cpp.obj	afb27b898b1dd684
+132	2222	8191539044291394	CMakeFiles/wp81Agent.dir/src/camera.cpp.obj	13e6800bfddbe9b5
+1655	2279	8191539059527968	CMakeFiles/wp81Agent.dir/src/winhttp_api.cpp.obj	2b30314b2299b21b
+883	2494	8191539051780115	CMakeFiles/wp81Agent.dir/src/state.cpp.obj	f708af1f72502c8f
+1622	2763	8191539059265086	CMakeFiles/wp81Agent.dir/src/volume.cpp.obj	b09092015392c61d
+1307	2784	8191539055989049	CMakeFiles/wp81Agent.dir/src/supervisor.cpp.obj	eab07285b3f857bd
+1442	2948	8191539057449438	CMakeFiles/wp81Agent.dir/src/tasks.cpp.obj	a40a924dd370b113
+2222	3509	8191539065133314	CMakeFiles/wp81Agent.dir/src/wp81Agent.cpp.obj	6c322c6a46ff6142
+3509	9349	8191539078139737	wp81Agent.exe	dce6d6118faedcb5
