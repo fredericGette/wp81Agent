@@ -127,6 +127,7 @@ HRESULT RecordSegments(const wchar_t *dir, DWORD seconds, int fixedUs, int fixed
 	if (!recordStage) hr = OpenEncoder(TARGET_BYTES / 60);
 	if (FAILED(hr)) return hr;
 	hr = RawOpen(exposure.Us(), exposure.Iso());
+	DevelopSetOrder(RawRedFirst());
 
 	std::vector<BYTE> nv12((size_t)VIDEO_WIDTH * VIDEO_HEIGHT * 3 / 2);
 	double times[16] = {};		// of the last frames given to the encoder, by number

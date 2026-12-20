@@ -1,4 +1,4 @@
-// Raw 2600x1948 (RAW10, GBRG) to NV12 1440x1080, on two threads. The sensor regulates its black level and removes its defects.
+// Raw 2600x1948 (RAW10, GBRG or GRBG) to NV12 1440x1080, on two threads. The sensor regulates its black level and removes its defects.
 
 #include "stdafx.h"
 #include <vector>
@@ -12,7 +12,8 @@ static const double GAIN = 1.5;		// before the gamma curve
 // Colour matrix, Q8: rows R, G, B
 static const int M[3][3] = { { 400, -120, -24 }, { -60, 390, -74 }, { -10, -130, 396 } };
 
-static std::vector<UINT16> planes[4];	// G (rows with B), B, R, G (rows with R)
+static std::vector<UINT16> planes[4];	// GBRG: G (rows with B), B, R, G (rows with R). GRBG: G, R, B, G
+static BOOL redFirst;			// GRBG
 static BYTE gamma[4096];
 // Horizontal interpolation, for the planes whose first pixel is at x = 0 and at x = 1
 static int columnIndex[2][VIDEO_WIDTH];
@@ -53,6 +54,8 @@ void DevelopInit()
 		columnShade[x] = (int)(1024 * SHADING * d * d * 0.64);	// 0.64 + 0.36 = 1 in the corners
 	}
 }
+
+void DevelopSetOrder(BOOL first) { redFirst = first; }
 
 static void Unpack(const BYTE *raw, int y0, int y1)
 {
@@ -115,13 +118,14 @@ static void Render(const Task &t, int y0, int y1)
 	short temp[PW];
 	static const int W = VIDEO_WIDTH;
 	std::vector<int> rows(W * 4);
-	int *g1 = rows.data(), *b = g1 + W, *r = b + W, *g2 = r + W;
+	int *g1 = rows.data(), *p1 = g1 + W, *p2 = p1 + W, *g2 = p2 + W;
+	int *b = redFirst ? p2 : p1, *r = redFirst ? p1 : p2;
 	for (int y = y0; y < y1; y++)
 	{
 		double centre = (y + 0.5) * RAW_HEIGHT / VIDEO_HEIGHT - 0.5;
 		Row(planes[0].data(), centre, 0, 0, temp, g1);
-		Row(planes[1].data(), centre, 0, 1, temp, b);
-		Row(planes[2].data(), centre, 1, 0, temp, r);
+		Row(planes[1].data(), centre, 0, 1, temp, p1);
+		Row(planes[2].data(), centre, 1, 0, temp, p2);
 		Row(planes[3].data(), centre, 1, 1, temp, g2);
 		double d = (2.0 * y - VIDEO_HEIGHT) / VIDEO_HEIGHT;
 		int rowShade = 1024 + (int)(1024 * SHADING * d * d * 0.36);
@@ -185,6 +189,7 @@ FrameStats DevelopPrepare(const BYTE *raw)
 	t.stage = 2;
 	RunTask(t);
 
+	const std::vector<UINT16> &redPlane = planes[redFirst ? 1 : 2], &bluePlane = planes[redFirst ? 2 : 1];
 	FrameStats stats = {};
 	double roots = 0, red = 0, green = 0, blue = 0;
 	int n = 0, neutral = 0;
@@ -192,7 +197,7 @@ FrameStats DevelopPrepare(const BYTE *raw)
 		for (int x = 4; x < PW - 4; x += 6, n++)
 		{
 			size_t i = (size_t)y * PW + x;
-			int g = (planes[0][i] + planes[3][i]) / 2 - BLACK, r = planes[2][i] - BLACK, b = planes[1][i] - BLACK;
+			int g = (planes[0][i] + planes[3][i]) / 2 - BLACK, r = redPlane[i] - BLACK, b = bluePlane[i] - BLACK;
 			if (g > 0) roots += sqrt((double)g);
 			// For the white balance: neither dark nor saturated, and a colour that a lamp or the sky can give to a grey surface
 			if (g < 24 || g > 700 || r > 800 || b > 800) continue;

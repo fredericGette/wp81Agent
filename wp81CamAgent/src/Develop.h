@@ -12,5 +12,6 @@ struct FrameStats
 
 // Raw frame to NV12, VIDEO_WIDTH x VIDEO_HEIGHT, BT.709, 16-235
 void DevelopInit();
+void DevelopSetOrder(BOOL redFirst);	// TRUE: GRBG, FALSE (default): GBRG
 FrameStats DevelopPrepare(const BYTE *raw);	// unpacks, measures
 void DevelopRender(const WhiteBalance &balance, BYTE *nv12);	// the frame of the last DevelopPrepare

@@ -23,6 +23,8 @@ static const char *START_SCRIPT =
 	"set RDI_W $I2C0*256+$I2C1\n"
 	"set RDI_H $I2C2*256+$I2C3\n"
 	"set RDI_STRIDE $RDI_W*10/8\n"
+	"i2cr 0x0006 1\n"			// SMIA pixel_order: 0 GRBG, 1 RGGB, 2 BGGR, 3 GBRG. After the size: i2cr replaces I2C0
+	"set PIXEL_ORDER $I2C0\n"
 	"set FRAME_BYTES $RDI_STRIDE+7/8*8*$RDI_H+65536\n"
 	"sensor 67 u32:0 u32:$EXPOSURE_US u16:$GAIN_Q8 u16:0 resp=12\n"	// MANUAL_EXPOSURE
 	"sensor 56 u32:171\n"			// SET_LENS_POSITION: infinity
@@ -60,6 +62,7 @@ static unsigned long addresses[3], indexes[3];
 static CRITICAL_SECTION lock;
 static HANDLE ready, thread;
 static volatile LONG stopping;
+static BOOL redFirst;
 // Under the lock
 static RawFrame latest;
 static BOOL full;
@@ -233,11 +236,17 @@ HRESULT RawOpen(int us, int iso)
 		sprintf_s(name, sizeof(name), "F%d_IDX", i);
 		script->GetVariable(name, &indexes[i]);
 	}
+	unsigned long order = 3;
+	script->GetVariable("PIXEL_ORDER", &order);
+	redFirst = order == 0;
+	if (order != 0 && order != 3) printf("Raw: unknown pixel order %lu, read as GBRG\n", order);
 	wantedUs = us;
 	wantedIso = iso;
 	thread = CreateThread(nullptr, 0, CaptureThread, nullptr, 0, nullptr);
 	return thread ? S_OK : HRESULT_FROM_WIN32(GetLastError());
 }
+
+BOOL RawRedFirst() { return redFirst; }
 
 HRESULT RawWait(RawFrame *frame, DWORD timeoutMs)
 {
