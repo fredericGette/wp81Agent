@@ -1,6 +1,6 @@
 """Prepares an .appx for the wp81Agent install command.
 
-TH.exe (the only deployment path for unsigned packages on the phone, see wp81Agent README phase 0) refuses a package
+TH.exe (the only deployment path for unsigned packages on the phone, see "install" in the wp81Agent README) refuses a package
 whose version isn't higher than the installed one. This repacks the package with the version
   <major>.<minor>.<days since 2020-01-01>.<minute of the day, UTC>
 (always increasing, each part below 65536) and prints "<identity name> <new version>".

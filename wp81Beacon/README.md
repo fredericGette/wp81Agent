@@ -1,6 +1,6 @@
 # wp81Beacon
 
-Windows Phone 8.1 DirectX app started by wp81Agent for the `beacon` command (see `..\README.md`, phase 5).
+Windows Phone 8.1 DirectX app started by wp81Agent for the `beacon` command (see `..\README.md`).
 
 At the start of every minute, from its launch or its resume: 3 s of black/white flashes (2.5 per second), two-tone siren (1900 / 2700 Hz, XAudio2) and
 vibration (`VibrationDevice`). In between, a black screen that says how to stop it: close the app in the task switcher. It keeps the
@@ -24,6 +24,5 @@ Log: `C:\Data\Users\DefApps\APPDATA\Local\Packages\bbde7f34-..._fkkem3zpb3x42\Lo
 
 ## Install
 
-```
-gette_fr/tools/send-install.sh <id> appx wp81Beacon_1.0.0.0_ARM.appx wp81Beacon
-```
+`tools/add-phone.sh` installs it with the agent. To update it alone, use the `install` command of the agent with the type `appx` (see
+`..\README.md`).

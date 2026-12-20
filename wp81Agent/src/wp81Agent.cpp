@@ -7,7 +7,7 @@
  * Probes:  poll | token | report | rtc | alarm <sec>|off | poweroff <alarmSec> <initiate|nt|exitwin> [delaySec] | reboot <method>
  *          charger | unlock | brightness min|max | volume [<type> <0..1>] | launch <aumid> | appstate <aumid|fullname> <seconds>
  *          deploy-pm <appx> [update] [options] | remove-pm <aumid|fullname> | deploy-th <appx> | run <command line>
- * Parameters (HKLM\SYSTEM\CurrentControlSet\Services\wp81Agent\Parameters): Id (REG_SZ, required), Bucket, KeyPath,
+ * Parameters (HKLM\SYSTEM\CurrentControlSet\Services\wp81Agent\Parameters): Id, Bucket (REG_SZ, required), KeyPath,
  *          Powertool (REG_SZ), PollSec (DWORD 60), LimitUser, LimitPassword, MarketTime (REG_SZ "17:30"),
  *          CameraPort (DWORD 5000), CameraMinBattery (DWORD 20),
  *          DebugTimeScale (DWORD 1: divides the offline durations and the awake window), DebugMarketWeekend (DWORD)
@@ -21,7 +21,7 @@
 #include <vector>
 
 static const wchar_t* SERVICE_DISPLAY = L"wp81Agent fleet agent";
-static const wchar_t* SERVICE_DESC = L"Reports to the gette.fr bucket and runs its commands.";
+static const wchar_t* SERVICE_DESC = L"Reports to a GCS bucket and runs its commands.";
 
 static SERVICE_STATUS g_status = {};
 static SERVICE_STATUS_HANDLE g_statusHandle = nullptr;

@@ -9,7 +9,7 @@
 struct Config
 {
 	std::string id;
-	std::wstring bucket = L"gettefr.firebasestorage.app";
+	std::wstring bucket;				// Bucket, required
 	std::wstring keyPath = AGENT_DIR L"\\key.json";
 	std::wstring powertool = AGENT_DIR L"\\bin\\wp81powertool.exe";
 	DWORD pollSec = 60;

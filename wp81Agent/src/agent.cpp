@@ -313,6 +313,12 @@ void AgentRun(HANDLE stopEvent)
 		WaitForSingleObject(stopEvent, INFINITE);
 		return;
 	}
+	if (g_cfg.bucket.empty())
+	{
+		Log("Agent: no Bucket in the registry, nothing to do");
+		WaitForSingleObject(stopEvent, INFINITE);
+		return;
+	}
 	if (!GcsInit(g_cfg.bucket, g_cfg.keyPath))
 	{
 		WaitForSingleObject(stopEvent, INFINITE);
@@ -391,6 +397,7 @@ int AgentConsole(const wchar_t* what)
 	ReadConfig();
 	LoadState();
 	if (g_cfg.id.empty()) { Log("No Id in the registry"); return 1; }
+	if (g_cfg.bucket.empty()) { Log("No Bucket in the registry"); return 1; }
 	if (!GcsInit(g_cfg.bucket, g_cfg.keyPath)) return 1;
 	if (_wcsicmp(what, L"token") == 0)
 	{

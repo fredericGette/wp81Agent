@@ -8,11 +8,12 @@ set -uo pipefail
 
 [ $# -eq 3 ] || { sed -n '2,6p' "$0"; exit 1; }
 PHONE="$1"; ID="$2"; KEY="$3"
-BUCKET="${BUCKET:-gettefr.firebasestorage.app}"
+: "${BUCKET:?set the BUCKET environment variable to the name of the GCS bucket of the fleet}"
 case "$KEY" in [A-Za-z]:*) KEY="$(cygpath -u "$KEY")";; esac
 die() { echo "ERROR: $*" >&2; exit 1; }
 [[ "$PHONE" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || die "\"$PHONE\" is not an IP address"
 [[ "$ID" =~ ^[A-Za-z0-9_-]+$ ]] || die "the id must match [A-Za-z0-9_-]+"
+[[ "$BUCKET" =~ ^[a-z0-9._-]+$ ]] || die "BUCKET \"$BUCKET\" is not a bucket name (without gs://)"
 [ -f "$KEY" ] || die "no such file: $KEY"
 KEY="$(realpath "$KEY")"
 python -I -c 'import json,sys
@@ -121,6 +122,7 @@ run "del C:\\Data\\wp81Agent\\download\\$remote" >/dev/null
 
 echo "5/6 Installing and starting the service"
 out=$(run "reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\wp81Agent\\Parameters /v Id /t REG_SZ /d $ID /f") || die "reg add failed: $out"
+out=$(run "reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\wp81Agent\\Parameters /v Bucket /t REG_SZ /d $BUCKET /f") || die "reg add failed: $out"
 if [ -z "$state" ]; then
   out=$(run "$AGENT install") || die "service installation failed: $out"
 fi
