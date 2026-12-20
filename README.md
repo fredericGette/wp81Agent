@@ -144,6 +144,8 @@ Optional `action`: `buy` (`ticker`, `app`), `sell`, `delete` (`ticker`), `add` (
   `cameras/<id>/thumbs/`. Below 100 MB free on the card, the oldest ones are dropped.
 - Live stream for the local network, without a password: `http://<phone>:5000/`, or raw H.264 on the same port. The recording and the
   polls are suspended while a client is connected.
+  [wp81DxVidPlayer](https://github.com/fredericGette/wp81DxVidPlayer) plays it on another Lumia, with a menu of the phones running this
+  command.
 - The LCD is off while the command is active.
 - Low battery without a charger: status `camera_low_battery`, recording starts again on a charger.
 
